@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Rentals | Prestige Auto Group</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-prestige navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-logo" href="index.html">PRESTIGE<span>.</span>AUTO</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="rentals.html">Rentals</a></li>
+        <li class="nav-item"><a class="nav-link" href="sales.html">Car Sales</a></li>
+        <li class="nav-item"><a class="nav-link" href="import.html">Import Request</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2" id="navLoginLink">
+        <a href="login.html" class="btn btn-outline-gold btn-sm px-3">Login</a>
+        <a href="signup.html" class="btn btn-gold btn-sm px-3">Sign Up</a>
+      </div>
+      <div class="d-none align-items-center gap-3" id="navUserMenu" style="display:none!important;">
+        <a href="user-dashboard.html" class="btn btn-outline-gold btn-sm px-3">Dashboard</a>
+        <div class="avatar-circle" id="navUserAvatar"></div>
+        <button onclick="logoutUser()" class="btn btn-sm btn-dark-glass">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">Car Rentals</li>
+      </ol>
+    </nav>
+    <div class="section-tag">Available Now</div>
+    <h1 class="page-hero-title">Car Rentals</h1>
+    <p style="color:var(--gray);max-width:500px;margin-top:10px;">Choose from our premium fleet. Daily, weekly, or monthly plans available.</p>
+  </div>
+</section>
+
+<section class="section-padding pt-4">
+  <div class="container">
+    <!-- Filters -->
+    <div class="filter-bar reveal">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label">Search</label>
+          <input type="text" id="searchInput" class="form-control form-control-dark" placeholder="Search car name...">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Car Type</label>
+          <select id="typeFilter" class="form-select form-select-dark">
+            <option value="all">All Types</option>
+            <option value="sedan">Sedan</option>
+            <option value="suv">SUV</option>
+            <option value="luxury">Luxury</option>
+            <option value="van">Van / Minivan</option>
+            <option value="coupe">Coupe</option>
+            <option value="pickup">Pickup</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Max Daily Price</label>
+          <select id="priceFilter" class="form-select form-select-dark">
+            <option value="all">Any Price</option>
+            <option value="500">Up to GH₵500</option>
+            <option value="1000">Up to GH₵1,000</option>
+            <option value="2000">Up to GH₵2,000</option>
+            <option value="5000">Up to GH₵5,000</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-gold w-100 py-2" onclick="applyFilters()">
+            <i class="bi bi-funnel me-1"></i>Filter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="resultsCount" style="color:var(--gray);font-size:0.9rem;margin-bottom:20px;"></div>
+    <div class="row g-4" id="rentalsGrid"></div>
+  </div>
+</section>
+
+<!-- Car Detail Modal -->
+<div class="modal fade modal-dark" id="carDetailModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Vehicle Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4" id="carDetailBody"></div>
+    </div>
+  </div>
+</div>
+
+<a href="https://wa.me/233559080569?text=Hello%20%F0%9F%91%8B%2C%20I%20want%20to%20enquire%20about%20a%20car%20rental" target="_blank" class="whatsapp-float">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script>
+let allRentalCars = [];
+let currentUser = null;
+let selectedBookingCar = null;
+let selectedPeriod = 'daily';
+
+document.addEventListener('DOMContentLoaded', () => {
+  currentUser = JSON.parse(localStorage.getItem('pag_current_user') || 'null');
+  const cars = JSON.parse(localStorage.getItem('pag_cars') || '[]');
+  allRentalCars = cars.filter(c => (c.listing === 'rental' || c.listing === 'both') && c.available !== false);
+  renderCars(allRentalCars);
+  
+  document.getElementById('searchInput').addEventListener('input', applyFilters);
+  document.getElementById('typeFilter').addEventListener('change', applyFilters);
+  document.getElementById('priceFilter').addEventListener('change', applyFilters);
+});
+
+function applyFilters() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const type = document.getElementById('typeFilter').value;
+  const maxPrice = document.getElementById('priceFilter').value;
+  
+  let filtered = allRentalCars;
+  if (search) filtered = filtered.filter(c => c.name.toLowerCase().includes(search) || c.year.toString().includes(search));
+  if (type !== 'all') filtered = filtered.filter(c => c.type === type);
+  if (maxPrice !== 'all') filtered = filtered.filter(c => c.priceDaily <= parseInt(maxPrice));
+  renderCars(filtered);
+}
+window.applyFilters = applyFilters;
+
+function renderCars(cars) {
+  const grid = document.getElementById('rentalsGrid');
+  const count = document.getElementById('resultsCount');
+  if (count) count.textContent = `Showing ${cars.length} rental car${cars.length !== 1 ? 's' : ''}`;
+  
+  if (!cars.length) {
+    grid.innerHTML = `<div class="col-12"><div class="empty-state">
+      <i class="bi bi-car-front" style="font-size:3rem;color:rgba(201,168,76,0.15);display:block;margin-bottom:15px;"></i>
+      <p style="color:var(--gray);">No rental cars match your filters. <a href="#" onclick="resetFilters()" style="color:var(--gold);">Reset filters</a></p>
+    </div></div>`;
+    return;
+  }
+  
+  grid.innerHTML = cars.map(car => `
+    <div class="col-xl-4 col-md-6 reveal">
+      <div class="car-card h-100" onclick="openCarDetail('${car.id}')">
+        <div class="car-card-image-wrap">
+          <img src="${car.images[0]}" alt="${car.name}" loading="lazy">
+          <span class="car-badge badge-rental" style="position:absolute;">For Rent</span>
+          ${car.images.length > 1 ? `<div style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.6);color:#fff;font-size:0.7rem;padding:3px 8px;border-radius:20px;"><i class="bi bi-images"></i> ${car.images.length}</div>` : ''}
+        </div>
+        <div class="car-card-body">
+          <div class="car-year">${car.year}</div>
+          <div class="car-name">${car.name}</div>
+          <div class="car-specs">
+            <span class="car-spec"><i class="bi bi-fuel-pump"></i>${car.fuel || 'Petrol'}</span>
+            <span class="car-spec"><i class="bi bi-gear"></i>${car.transmission || 'Auto'}</span>
+            <span class="car-spec"><i class="bi bi-people"></i>${car.seats || 5} Seats</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:15px;">
+            <div>
+              <div class="car-price">GH₵ ${car.priceDaily?.toLocaleString()}<span class="car-price-label">/day</span></div>
+              ${car.priceWeekly ? `<div style="font-size:0.78rem;color:var(--gray);">GH₵${car.priceWeekly?.toLocaleString()}/wk</div>` : ''}
+            </div>
+            <button class="btn btn-gold btn-sm px-3">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function resetFilters() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('typeFilter').value = 'all';
+  document.getElementById('priceFilter').value = 'all';
+  renderCars(allRentalCars);
+}
+window.resetFilters = resetFilters;
+
+function openCarDetail(carId) {
+  const cars = JSON.parse(localStorage.getItem('pag_cars') || '[]');
+  const car = cars.find(c => c.id === carId);
+  if (!car) return;
+  selectedBookingCar = car;
+
+  const body = document.getElementById('carDetailBody');
+  body.innerHTML = `
+    <div class="row g-4">
+      <div class="col-md-7">
+        <img id="mainCarImg" src="${car.images[0]}" class="car-gallery-main" alt="${car.name}">
+        <div class="car-gallery-thumbs mt-2">
+          ${car.images.map((img, i) => `<img src="${img}" class="${i===0?'active':''}" onclick="switchImg(this,'${img}')">`).join('')}
+        </div>
+      </div>
+      <div class="col-md-5">
+        <div style="color:var(--gold);font-size:0.75rem;font-weight:700;letter-spacing:2px;">${car.year}</div>
+        <h3 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--white);margin:8px 0 15px;">${car.name}</h3>
+        <div class="car-detail-section mb-3">
+          <div class="spec-row"><span class="spec-key">Type</span><span class="spec-val text-capitalize">${car.type}</span></div>
+          <div class="spec-row"><span class="spec-key">Fuel</span><span class="spec-val">${car.fuel||'Petrol'}</span></div>
+          <div class="spec-row"><span class="spec-key">Transmission</span><span class="spec-val">${car.transmission||'Automatic'}</span></div>
+          <div class="spec-row"><span class="spec-key">Seats</span><span class="spec-val">${car.seats||5}</span></div>
+          <div class="spec-row"><span class="spec-key">Color</span><span class="spec-val">${car.color||'N/A'}</span></div>
+        </div>
+        ${car.description ? `<p style="color:var(--gray);font-size:0.9rem;line-height:1.7;margin-bottom:15px;">${car.description}</p>` : ''}
+        <div style="color:var(--gold);font-size:0.75rem;font-weight:700;letter-spacing:2px;margin-bottom:12px;">SELECT PLAN</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px;">
+          ${car.priceDaily ? `<button class="booking-period-btn selected" onclick="selectPeriod(this,'daily',${car.priceDaily})">Daily<br><strong>GH₵${car.priceDaily?.toLocaleString()}</strong></button>` : ''}
+          ${car.priceWeekly ? `<button class="booking-period-btn" onclick="selectPeriod(this,'weekly',${car.priceWeekly})">Weekly<br><strong>GH₵${car.priceWeekly?.toLocaleString()}</strong></button>` : ''}
+          ${car.priceMonthly ? `<button class="booking-period-btn" onclick="selectPeriod(this,'monthly',${car.priceMonthly})">Monthly<br><strong>GH₵${car.priceMonthly?.toLocaleString()}</strong></button>` : ''}
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-6"><label style="color:var(--gray);font-size:0.8rem;">Start Date</label>
+            <input type="date" id="bookStartDate" class="form-control form-control-dark mt-1" min="${new Date().toISOString().split('T')[0]}">
+          </div>
+          <div class="col-6"><label style="color:var(--gray);font-size:0.8rem;">End Date</label>
+            <input type="date" id="bookEndDate" class="form-control form-control-dark mt-1">
+          </div>
+        </div>
+        <div id="bookingTotal" style="background:rgba(201,168,76,0.07);border:1px solid rgba(201,168,76,0.15);border-radius:10px;padding:12px 15px;display:none;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--gray);">Total</span><span class="text-gold" id="totalPriceDisplay" style="font-weight:700;font-size:1.1rem;"></span></div>
+        </div>
+        ${currentUser ? `<button class="btn btn-gold w-100 py-2" onclick="bookCar()"><i class="bi bi-calendar-check me-2"></i>Book Now</button>` 
+        : `<a href="login.html" class="btn btn-gold w-100 py-2"><i class="bi bi-lock me-2"></i>Login to Book</a>`}
+        <a href="https://wa.me/233559080569?text=Hello,%20I%20want%20to%20enquire%20about%20renting%20${encodeURIComponent(car.name)}" target="_blank" class="btn btn-outline-gold w-100 py-2 mt-2"><i class="bi bi-whatsapp me-2"></i>Enquire via WhatsApp</a>
+      </div>
+    </div>`;
+
+  selectedPeriod = 'daily';
+  window._selectedPricePerPeriod = car.priceDaily;
+  
+  setTimeout(() => {
+    document.getElementById('bookStartDate')?.addEventListener('change', calcTotal);
+    document.getElementById('bookEndDate')?.addEventListener('change', calcTotal);
+  }, 50);
+
+  new bootstrap.Modal(document.getElementById('carDetailModal')).show();
+}
+window.openCarDetail = openCarDetail;
+
+function switchImg(thumb, src) {
+  document.getElementById('mainCarImg').src = src;
+  document.querySelectorAll('.car-gallery-thumbs img').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+window.switchImg = switchImg;
+
+function selectPeriod(btn, period, price) {
+  selectedPeriod = period;
+  window._selectedPricePerPeriod = price;
+  document.querySelectorAll('.booking-period-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  calcTotal();
+}
+window.selectPeriod = selectPeriod;
+
+function calcTotal() {
+  const sd = document.getElementById('bookStartDate')?.value;
+  const ed = document.getElementById('bookEndDate')?.value;
+  if (!sd || !ed) return;
+  const start = new Date(sd), end = new Date(ed);
+  if (end <= start) return;
+  const days = Math.ceil((end - start) / 86400000);
+  const price = window._selectedPricePerPeriod || 0;
+  let total = selectedPeriod === 'daily' ? days * price : selectedPeriod === 'weekly' ? Math.ceil(days/7)*price : Math.ceil(days/30)*price;
+  document.getElementById('totalPriceDisplay').textContent = `GH₵ ${total.toLocaleString()}`;
+  document.getElementById('bookingTotal').style.display = 'block';
+  window._calculatedTotal = total;
+  window._calculatedDays = days;
+}
+
+function bookCar() {
+  const sd = document.getElementById('bookStartDate')?.value;
+  const ed = document.getElementById('bookEndDate')?.value;
+  if (!sd || !ed) return showToast('Please select dates.', 'error');
+  if (!window._calculatedTotal) return showToast('Please select valid dates first.', 'error');
+  
+  const bookingId = 'BK' + Date.now().toString().slice(-6);
+  const bookings = JSON.parse(localStorage.getItem('pag_bookings') || '[]');
+  bookings.push({
+    bookingId, userId: currentUser.id, userName: currentUser.name, userEmail: currentUser.email,
+    carId: selectedBookingCar.id, carName: selectedBookingCar.name, period: selectedPeriod,
+    startDate: sd, endDate: ed, days: window._calculatedDays, totalPrice: window._calculatedTotal,
+    status: 'pending', createdAt: new Date().toISOString()
+  });
+  localStorage.setItem('pag_bookings', JSON.stringify(bookings));
+  bootstrap.Modal.getInstance(document.getElementById('carDetailModal')).hide();
+  showToast(`Booking #${bookingId} submitted! Awaiting approval. 🎉`, 'success');
+}
+window.bookCar = bookCar;
+</script>
+</body>
+</html>

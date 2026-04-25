@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Import Request | Prestige Auto Group</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-prestige navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-logo" href="index.html">PRESTIGE<span>.</span>AUTO</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="rentals.html">Rentals</a></li>
+        <li class="nav-item"><a class="nav-link" href="sales.html">Car Sales</a></li>
+        <li class="nav-item"><a class="nav-link active" href="import.html">Import Request</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2" id="navLoginLink">
+        <a href="login.html" class="btn btn-outline-gold btn-sm px-3">Login</a>
+        <a href="signup.html" class="btn btn-gold btn-sm px-3">Sign Up</a>
+      </div>
+      <div class="d-none align-items-center gap-3" id="navUserMenu" style="display:none!important;">
+        <a href="user-dashboard.html" class="btn btn-outline-gold btn-sm px-3">Dashboard</a>
+        <div class="avatar-circle" id="navUserAvatar"></div>
+        <button onclick="logoutUser()" class="btn btn-sm btn-dark-glass">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="section-tag">Global Sourcing</div>
+    <h1 class="page-hero-title">Request Car Import</h1>
+    <p style="color:var(--gray);max-width:560px;margin-top:10px;">Can't find your dream car locally? We'll source and import it for you from the UK, USA, Japan, Germany, and beyond.</p>
+  </div>
+</section>
+
+<section class="section-padding pt-5">
+  <div class="container">
+    <div class="row g-5">
+      <!-- Form -->
+      <div class="col-lg-7 reveal">
+        <div class="form-card">
+          <h3 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--white);margin-bottom:8px;">Import Request Form</h3>
+          <p style="color:var(--gray);font-size:0.9rem;margin-bottom:30px;">Fill in the details below and our team will contact you within 24 hours with pricing and availability.</p>
+          
+          <form id="importForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Full Name *</label>
+                <input type="text" id="importName" class="form-control form-control-dark" placeholder="Your full name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Phone Number *</label>
+                <input type="tel" id="importPhone" class="form-control form-control-dark" placeholder="+233 XX XXX XXXX" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Car Model *</label>
+                <input type="text" id="importModel" class="form-control form-control-dark" placeholder="e.g. Toyota Land Cruiser" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Preferred Year *</label>
+                <input type="number" id="importYear" class="form-control form-control-dark" placeholder="e.g. 2022" min="2000" max="2025" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Budget (GH₵) *</label>
+                <input type="number" id="importBudget" class="form-control form-control-dark" placeholder="Your budget in cedis" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Source Country</label>
+                <select id="importSource" class="form-select form-select-dark">
+                  <option value="">Any Country</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="USA">United States</option>
+                  <option value="Japan">Japan</option>
+                  <option value="Germany">Germany</option>
+                  <option value="UAE">UAE / Dubai</option>
+                  <option value="Canada">Canada</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Additional Notes</label>
+                <textarea id="importNotes" class="form-control form-control-dark" rows="4" placeholder="Colour preference, specific trim level, right-hand/left-hand drive, any other requirements..."></textarea>
+              </div>
+            </div>
+            <div id="importError" class="alert mt-3" style="background:rgba(231,76,60,0.1);border:1px solid rgba(231,76,60,0.3);color:#E74C3C;display:none;border-radius:10px;"></div>
+            <button type="submit" class="btn btn-gold w-100 py-3 mt-4" style="font-size:1rem;">
+              <i class="bi bi-send me-2"></i>Submit Import Request
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Info -->
+      <div class="col-lg-5">
+        <div class="reveal delay-2">
+          <div class="section-tag">How It Works</div>
+          <h3 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--white);margin-bottom:30px;">Our Import Process</h3>
+          
+          <div style="display:flex;flex-direction:column;gap:25px;">
+            <div style="display:flex;gap:20px;align-items:flex-start;">
+              <div style="width:45px;height:45px;border-radius:12px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Playfair Display',serif;font-weight:800;font-size:1.1rem;flex-shrink:0;">1</div>
+              <div>
+                <div style="font-weight:700;color:var(--white);margin-bottom:5px;">Submit Your Request</div>
+                <p style="color:var(--gray);font-size:0.9rem;line-height:1.6;margin:0;">Fill out the form with your desired car specs, year, and budget. Our team reviews it immediately.</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:20px;align-items:flex-start;">
+              <div style="width:45px;height:45px;border-radius:12px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Playfair Display',serif;font-weight:800;font-size:1.1rem;flex-shrink:0;">2</div>
+              <div>
+                <div style="font-weight:700;color:var(--white);margin-bottom:5px;">We Source & Quote</div>
+                <p style="color:var(--gray);font-size:0.9rem;line-height:1.6;margin:0;">Within 24 hours, we'll send you photos and a full price breakdown including shipping and duties.</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:20px;align-items:flex-start;">
+              <div style="width:45px;height:45px;border-radius:12px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Playfair Display',serif;font-weight:800;font-size:1.1rem;flex-shrink:0;">3</div>
+              <div>
+                <div style="font-weight:700;color:var(--white);margin-bottom:5px;">Deposit & Ship</div>
+                <p style="color:var(--gray);font-size:0.9rem;line-height:1.6;margin:0;">You confirm and pay a deposit. We handle all shipping, customs clearance, and documentation.</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:20px;align-items:flex-start;">
+              <div style="width:45px;height:45px;border-radius:12px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Playfair Display',serif;font-weight:800;font-size:1.1rem;flex-shrink:0;">4</div>
+              <div>
+                <div style="font-weight:700;color:var(--white);margin-bottom:5px;">Receive Your Car</div>
+                <p style="color:var(--gray);font-size:0.9rem;line-height:1.6;margin:0;">Your dream car arrives! We handle DVLA registration and deliver it to your door.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="car-detail-section mt-5">
+            <div class="spec-row"><span class="spec-key">Average Delivery Time</span><span class="spec-val">4–8 Weeks</span></div>
+            <div class="spec-row"><span class="spec-key">UK Imports</span><span class="spec-val">✅ Available</span></div>
+            <div class="spec-row"><span class="spec-key">USA Imports</span><span class="spec-val">✅ Available</span></div>
+            <div class="spec-row"><span class="spec-key">Japan Imports</span><span class="spec-val">✅ Available</span></div>
+            <div class="spec-row"><span class="spec-key">Full Documentation</span><span class="spec-val">✅ Included</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a href="https://wa.me/233559080569?text=Hello,%20I%20want%20to%20enquire%20about%20importing%20a%20car" target="_blank" class="whatsapp-float">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script>
+document.getElementById('importForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const data = {
+    id: 'IMP' + Date.now().toString().slice(-6),
+    fullName: document.getElementById('importName').value.trim(),
+    phone: document.getElementById('importPhone').value.trim(),
+    carModel: document.getElementById('importModel').value.trim(),
+    year: document.getElementById('importYear').value.trim(),
+    budget: document.getElementById('importBudget').value.trim(),
+    source: document.getElementById('importSource').value,
+    notes: document.getElementById('importNotes').value.trim(),
+    submittedAt: new Date().toISOString()
+  };
+
+  const err = document.getElementById('importError');
+  if (!data.fullName || !data.phone || !data.carModel || !data.year || !data.budget) {
+    err.textContent = 'Please fill all required fields marked with *.';
+    err.style.display = 'block';
+    return;
+  }
+  err.style.display = 'none';
+
+  const imports = JSON.parse(localStorage.getItem('pag_import_requests') || '[]');
+  imports.push(data);
+  localStorage.setItem('pag_import_requests', JSON.stringify(imports));
+  this.reset();
+  showToast('Import request submitted! We\'ll contact you within 24 hours. 🌍', 'success', 'Import Request');
+});
+</script>
+</body>
+</html>

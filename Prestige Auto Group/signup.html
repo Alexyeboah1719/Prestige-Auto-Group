@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | Prestige Auto Group</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-prestige navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-logo" href="index.html">PRESTIGE<span>.</span>AUTO</a>
+    <div class="d-flex align-items-center gap-2">
+      <a href="login.html" class="btn btn-outline-gold btn-sm px-3">Login</a>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-page" style="padding-top:90px;">
+  <div style="position:fixed;inset:0;background:radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.04) 0%, transparent 60%);pointer-events:none;"></div>
+  
+  <div class="container position-relative py-4">
+    <div class="auth-card" style="max-width:520px;">
+      <div class="auth-logo">
+        <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;color:var(--gold);">PRESTIGE<span style="color:var(--white);">.</span>AUTO</div>
+      </div>
+      <h2 class="auth-title">Create Account</h2>
+      <p class="auth-subtitle">Join Ghana's premier auto group today</p>
+
+      <div id="authError" class="alert mb-3" style="background:rgba(231,76,60,0.1);border:1px solid rgba(231,76,60,0.3);color:#E74C3C;display:none;border-radius:10px;font-size:0.9rem;"></div>
+
+      <form id="signupForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Full Name</label>
+          <div class="input-group input-group-dark">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" id="signupName" class="form-control form-control-dark" placeholder="Your full name" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Email Address</label>
+          <div class="input-group input-group-dark">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input type="email" id="signupEmail" class="form-control form-control-dark" placeholder="your@email.com" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Phone Number</label>
+          <div class="input-group input-group-dark">
+            <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+            <input type="tel" id="signupPhone" class="form-control form-control-dark" placeholder="+233 XX XXX XXXX" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Password</label>
+          <div class="input-group input-group-dark">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password" id="signupPassword" class="form-control form-control-dark" placeholder="Min. 6 characters" required>
+            <button class="input-group-text" type="button" id="togglePw1" onclick="togglePassword('signupPassword','togglePw1')" style="cursor:pointer;background:var(--black-light);border:1px solid rgba(201,168,76,0.15);border-left:none;color:var(--gold);">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Confirm Password</label>
+          <div class="input-group input-group-dark">
+            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+            <input type="password" id="signupConfirm" class="form-control form-control-dark" placeholder="Repeat your password" required>
+            <button class="input-group-text" type="button" id="togglePw2" onclick="togglePassword('signupConfirm','togglePw2')" style="cursor:pointer;background:var(--black-light);border:1px solid rgba(201,168,76,0.15);border-left:none;color:var(--gold);">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="mb-4">
+          <div class="form-check">
+            <input type="checkbox" id="signupTerms" class="form-check-input" required>
+            <label class="form-check-label" for="signupTerms" style="color:var(--gray);font-size:0.9rem;">
+              I agree to the <a href="#" style="color:var(--gold);">Terms of Service</a> and <a href="#" style="color:var(--gold);">Privacy Policy</a>
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-gold w-100 py-3" style="font-size:1rem;font-weight:700;">
+          Create My Account <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+      </form>
+
+      <div class="text-center mt-4" style="color:var(--gray);font-size:0.9rem;">
+        Already have an account? 
+        <a href="login.html" style="color:var(--gold);font-weight:700;text-decoration:none;">Sign in</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

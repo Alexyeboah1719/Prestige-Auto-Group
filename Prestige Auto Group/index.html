@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestige Auto Group | Luxury Car Rental & Sales in Ghana</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ── Hero Car placeholder using CSS ── */
+    .hero-car-placeholder {
+      width:100%; max-width:680px;
+      height:380px;
+      display:flex; align-items:center; justify-content:center;
+      position:relative;
+      animation: floatCar 6s ease-in-out infinite;
+    }
+    .hero-car-placeholder svg { width:100%; height:100%; }
+    .logo-diamond { display:inline-block; width:10px; height:10px; background:var(--gold); transform:rotate(45deg); margin:0 8px; vertical-align:middle; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ NAVBAR ══════════════════════════════ -->
+<nav class="navbar navbar-prestige navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-logo" href="index.html">
+      PRESTIGE<span>.</span>AUTO
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="rentals.html">Rentals</a></li>
+        <li class="nav-item"><a class="nav-link" href="sales.html">Car Sales</a></li>
+        <li class="nav-item"><a class="nav-link" href="import.html">Import Request</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2" id="navLoginLink">
+        <a href="login.html" class="btn btn-outline-gold btn-sm px-3">Login</a>
+        <a href="signup.html" class="btn btn-gold btn-sm px-3">Sign Up</a>
+      </div>
+      <div class="d-none align-items-center gap-3" id="navUserMenu" style="display:none!important;">
+        <a href="user-dashboard.html" class="btn btn-outline-gold btn-sm px-3">Dashboard</a>
+        <div class="avatar-circle" id="navUserAvatar"></div>
+        <button onclick="logoutUser()" class="btn btn-sm btn-dark-glass">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+<section class="hero-section">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="container position-relative py-5">
+    <div class="row align-items-center min-vh-100">
+      <div class="col-lg-6 py-5">
+        <div class="hero-badge fade-in-up">🇬🇭 Ghana's Premium Auto Group</div>
+        <h1 class="hero-title fade-in-up delay-1">
+          Drive in <span class="highlight">Pure</span><br>
+          <span class="highlight">Luxury</span> &amp; Style
+        </h1>
+        <p class="hero-subtitle fade-in-up delay-2">
+          Ghana's premier destination for luxury car rentals and sales. 
+          From executive sedans to powerful SUVs — experience the road differently.
+        </p>
+        <div class="d-flex gap-3 flex-wrap fade-in-up delay-3">
+          <a href="rentals.html" class="btn btn-gold btn-lg px-4 py-3">
+            <i class="bi bi-car-front me-2"></i>Rent a Car
+          </a>
+          <a href="sales.html" class="btn btn-outline-gold btn-lg px-4 py-3">
+            <i class="bi bi-bag-check me-2"></i>Buy a Car
+          </a>
+        </div>
+        <div class="hero-stats fade-in-up delay-4">
+          <div>
+            <div class="hero-stat-number"><span class="counter" data-target="500" data-suffix="+">0+</span></div>
+            <div class="hero-stat-label">Cars Rented</div>
+          </div>
+          <div style="width:1px;background:rgba(201,168,76,0.2);"></div>
+          <div>
+            <div class="hero-stat-number"><span class="counter" data-target="150" data-suffix="+">0+</span></div>
+            <div class="hero-stat-label">Cars Sold</div>
+          </div>
+          <div style="width:1px;background:rgba(201,168,76,0.2);"></div>
+          <div>
+            <div class="hero-stat-number"><span class="counter" data-target="98" data-suffix="%">0%</span></div>
+            <div class="hero-stat-label">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center d-none d-lg-flex justify-content-center align-items-center">
+        <!-- SVG Car Illustration -->
+        <div class="hero-car-placeholder fade-in-up delay-2">
+          <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body shadow -->
+            <ellipse cx="340" cy="270" rx="280" ry="18" fill="rgba(0,0,0,0.4)"/>
+            <!-- Main car body -->
+            <path d="M80 190 Q90 155 130 145 L200 120 Q260 85 340 82 Q420 82 480 120 L550 145 Q590 155 600 190 Z" fill="#1a1a1a" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+            <!-- Windows -->
+            <path d="M215 120 Q245 90 300 85 L380 85 Q435 90 465 120 Z" fill="rgba(100,180,255,0.15)" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+            <line x1="340" y1="85" x2="340" y2="120" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+            <!-- Lower body -->
+            <rect x="70" y="188" width="540" height="42" rx="8" fill="#141414" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <!-- Side detail line -->
+            <path d="M100 210 Q340 205 580 210" stroke="rgba(201,168,76,0.5)" stroke-width="1.5" fill="none"/>
+            <!-- Door line -->
+            <line x1="240" y1="152" x2="235" y2="228" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <line x1="445" y1="152" x2="448" y2="228" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <!-- Headlight -->
+            <ellipse cx="590" cy="180" rx="22" ry="10" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.6)" stroke-width="1.5"/>
+            <ellipse cx="590" cy="180" rx="14" ry="6" fill="rgba(201,168,76,0.3)"/>
+            <!-- Tail light -->
+            <ellipse cx="90" cy="180" rx="22" ry="10" fill="rgba(231,76,60,0.2)" stroke="rgba(231,76,60,0.5)" stroke-width="1.5"/>
+            <!-- Front wheels -->
+            <circle cx="500" cy="232" r="38" fill="#0d0d0d" stroke="rgba(201,168,76,0.4)" stroke-width="2"/>
+            <circle cx="500" cy="232" r="25" fill="#161616" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <circle cx="500" cy="232" r="10" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+            <!-- Rear wheels -->
+            <circle cx="180" cy="232" r="38" fill="#0d0d0d" stroke="rgba(201,168,76,0.4)" stroke-width="2"/>
+            <circle cx="180" cy="232" r="25" fill="#161616" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <circle cx="180" cy="232" r="10" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+            <!-- Wheel spokes -->
+            <g stroke="rgba(201,168,76,0.4)" stroke-width="1.5">
+              <line x1="500" y1="207" x2="500" y2="257"/> <line x1="475" y1="232" x2="525" y2="232"/>
+              <line x1="482" y1="214" x2="518" y2="250"/> <line x1="482" y1="250" x2="518" y2="214"/>
+            </g>
+            <g stroke="rgba(201,168,76,0.4)" stroke-width="1.5">
+              <line x1="180" y1="207" x2="180" y2="257"/> <line x1="155" y1="232" x2="205" y2="232"/>
+              <line x1="162" y1="214" x2="198" y2="250"/> <line x1="162" y1="250" x2="198" y2="214"/>
+            </g>
+            <!-- Gold accent strip -->
+            <rect x="70" y="185" width="540" height="4" rx="2" fill="rgba(201,168,76,0.4)"/>
+            <!-- PAG badge -->
+            <rect x="316" y="155" width="48" height="22" rx="4" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+            <text x="340" y="170" text-anchor="middle" fill="rgba(201,168,76,0.9)" font-size="9" font-family="serif" font-weight="bold">PAG</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Scroll indicator -->
+  <div style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);text-align:center;opacity:0.5;">
+    <div style="color:var(--gold);font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;">Scroll</div>
+    <div style="width:1px;height:30px;background:linear-gradient(var(--gold),transparent);margin:0 auto;"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ SERVICES ══════════════════════════════ -->
+<section class="section-padding">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-tag">Our Services</div>
+      <h2 class="section-title">Complete Automotive Solutions</h2>
+      <p class="section-subtitle">From daily rentals to airport pickups, we've got you covered</p>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="bi bi-car-front"></i>
+          </div>
+          <h3>Premium Rentals</h3>
+          <p>Daily, weekly, and monthly rental plans with our fleet of luxury and economy vehicles.</p>
+          <a href="rentals.html" class="btn btn-outline-gold">Explore Fleet</a>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="bi bi-shop"></i>
+          </div>
+          <h3>Car Sales</h3>
+          <p>Buy your dream car from our curated selection of new and pre-owned vehicles.</p>
+          <a href="sales.html" class="btn btn-outline-gold">View Inventory</a>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="bi bi-airplane"></i>
+          </div>
+          <h3>Airport Pickup</h3>
+          <p>Professional airport pickup service with luxury vehicles. Book through your dashboard.</p>
+          <a href="signup.html" class="btn btn-outline-gold">Book Pickup</a>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="bi bi-globe"></i>
+          </div>
+          <h3>Car Importation</h3>
+          <p>Can't find what you're looking for? We'll source and import your dream car globally.</p>
+          <a href="import.html" class="btn btn-outline-gold">Request Import</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ FEATURED CARS ══════════════════════════════ -->
+<section class="section-padding" style="background:var(--black);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Our Fleet</div>
+      <h2 class="section-title">Featured Vehicles</h2>
+      <div class="section-divider"></div>
+      <p style="color:var(--gray);max-width:500px;margin:0 auto;">From the admin fleet — browse and book directly.</p>
+    </div>
+    <div class="row g-4" id="featuredCarsGrid">
+      <!-- Populated by JS -->
+      <div class="col-12 text-center py-5" id="featuredLoading">
+        <div style="color:var(--gray);">
+          <i class="bi bi-car-front" style="font-size:3rem;color:rgba(201,168,76,0.15);display:block;margin-bottom:15px;"></i>
+          No cars uploaded yet. Check back soon or <a href="login.html" style="color:var(--gold);">login as admin</a> to add cars.
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5 reveal">
+      <a href="rentals.html" class="btn btn-outline-gold btn-lg me-3 px-4">View All Rentals</a>
+      <a href="sales.html" class="btn btn-gold btn-lg px-4">Browse Sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ WHY CHOOSE US ══════════════════════════════ -->
+<section class="section-padding" style="background:var(--black-card);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Why Us</div>
+      <h2 class="section-title">The Prestige Difference</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6 reveal delay-1">
+        <div class="feature-card">
+          <div class="feature-icon-wrap"><i class="bi bi-shield-check"></i></div>
+          <div class="feature-title">Fully Insured Fleet</div>
+          <p class="feature-text">Every vehicle in our fleet is comprehensively insured for your peace of mind.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal delay-2">
+        <div class="feature-card">
+          <div class="feature-icon-wrap"><i class="bi bi-clock-history"></i></div>
+          <div class="feature-title">24/7 Support</div>
+          <p class="feature-text">Our team is available around the clock via WhatsApp and phone for any assistance.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal delay-3">
+        <div class="feature-card">
+          <div class="feature-icon-wrap"><i class="bi bi-geo-alt"></i></div>
+          <div class="feature-title">Delivery Service</div>
+          <p class="feature-text">We deliver vehicles to your preferred location anywhere in Greater Accra.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 reveal delay-4">
+        <div class="feature-card">
+          <div class="feature-icon-wrap"><i class="bi bi-globe2"></i></div>
+          <div class="feature-title">Car Importation</div>
+          <p class="feature-text">We source and import your dream car from the UK, USA, Japan, and Europe.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ TESTIMONIALS ══════════════════════════════ -->
+<section class="section-padding" style="background:var(--black);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Reviews</div>
+      <h2 class="section-title">What Our Clients Say</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 reveal delay-1">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Rented a Range Rover for my wedding and the experience was flawless. Prestige Auto truly lives up to their name. Highly recommended!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">K</div>
+            <div><div class="testimonial-name">Kwame Mensah</div><div class="testimonial-role">Accra, Ghana</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal delay-2">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I imported a 2021 Mercedes-Benz through them and the process was smooth and transparent. Professional team with excellent communication."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">A</div>
+            <div><div class="testimonial-name">Abena Osei</div><div class="testimonial-role">Kumasi, Ghana</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal delay-3">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Best car rental company in Accra without doubt. Clean cars, on-time delivery, and the staff are very professional and friendly."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">E</div>
+            <div><div class="testimonial-name">Emmanuel Adjei</div><div class="testimonial-role">Tema, Ghana</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ CTA BANNER ══════════════════════════════ -->
+<section style="background:linear-gradient(135deg, var(--black-light) 0%, #1a1400 100%); border-top:1px solid rgba(201,168,76,0.15); border-bottom:1px solid rgba(201,168,76,0.15); padding:80px 0;">
+  <div class="container text-center reveal">
+    <div class="section-tag">Get Started Today</div>
+    <h2 class="section-title mb-4">Ready to Experience Luxury?</h2>
+    <p style="color:var(--gray);max-width:500px;margin:0 auto 40px;">Create your free account and start booking your dream car in minutes.</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="signup.html" class="btn btn-gold btn-lg px-5 py-3">Create Free Account</a>
+      <a href="https://wa.me/233559080569?text=Hello%20%F0%9F%91%8B%2C%20welcome%20to%20Prestige%20Auto%20Group.%20How%20can%20we%20assist%20you%20today%3F" target="_blank" class="btn btn-outline-gold btn-lg px-5 py-3">
+        <i class="bi bi-whatsapp me-2"></i>WhatsApp Us
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">PRESTIGE<span style="color:var(--white);">.</span>AUTO</div>
+        <p class="footer-desc">Ghana's premier luxury car rental and sales company. Serving Greater Accra, Kumasi, and beyond with world-class vehicles and unmatched service.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-link" title="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-link" title="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="#" class="social-link" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="rentals.html">Car Rentals</a></li>
+          <li><a href="sales.html">Car Sales</a></li>
+          <li><a href="import.html">Import Request</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="signup.html">Create Account</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-4">
+        <div class="footer-heading">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Daily Car Rental</a></li>
+          <li><a href="#">Weekly &amp; Monthly Plans</a></li>
+          <li><a href="#">Airport Pickup</a></li>
+          <li><a href="#">Wedding Packages</a></li>
+          <li><a href="#">Car Importation</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-4">
+        <div class="footer-heading">Contact Us</div>
+        <ul class="footer-links">
+          <li><a href="tel:+233200000000"><i class="bi bi-telephone me-1"></i>+233 200 000 000</a></li>
+          <li><a href="mailto:info@prestigeauto.gh"><i class="bi bi-envelope me-1"></i>info@prestigeauto.gh</a></li>
+          <li><a href="#"><i class="bi bi-geo-alt me-1"></i>Osu, Oxford Street, Accra</a></li>
+          <li><a href="#"><i class="bi bi-clock me-1"></i>Mon–Sat: 8am – 8pm</a></li>
+        </ul>
+        <a href="https://wa.me/233559080569?text=Hello%20%F0%9F%91%8B%2C%20I%20want%20to%20make%20an%20enquiry" target="_blank" class="btn btn-gold mt-3 w-100">
+          <i class="bi bi-whatsapp me-2"></i>Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <p>© 2024 Prestige Auto Group. All rights reserved.</p>
+      <p>Made with <span style="color:var(--gold);">♥</span> in Accra, Ghana 🇬🇭</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/233559080569?text=Hello%20%F0%9F%91%8B%2C%20welcome%20to%20Prestige%20Auto%20Group.%20How%20can%20we%20assist%20you%20today%3F%20(Car%20Rental%2C%20Purchase%2C%20or%20Importation%3F)" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

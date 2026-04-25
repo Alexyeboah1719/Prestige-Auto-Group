@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Prestige Auto Group</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="dashboard-sidebar">
+  <div class="dashboard-sidebar-header">
+    <div class="sidebar-brand">PRESTIGE<span style="color:var(--white);">.</span>AUTO</div>
+    <div style="font-size:0.72rem;color:var(--gray);margin-top:4px;letter-spacing:2px;text-transform:uppercase;">Admin Panel</div>
+  </div>
+
+  <div class="sidebar-section-title">Overview</div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-link" data-section="sectionDashboard"><i class="bi bi-grid-1x2"></i>Dashboard</a>
+  </nav>
+  <div class="sidebar-section-title">Fleet</div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-link" data-section="sectionCars"><i class="bi bi-car-front"></i>Manage Cars</a>
+  </nav>
+  <div class="sidebar-section-title">Operations</div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-link" data-section="sectionBookings"><i class="bi bi-calendar-check"></i>Bookings</a>
+    <a href="#" class="nav-link" data-section="sectionPurchases"><i class="bi bi-bag-check"></i>Purchase Requests</a>
+    <a href="#" class="nav-link" data-section="sectionAirportPickups">
+      <i class="bi bi-airplane"></i>Airport Pickups
+      <span id="airportPickupNotificationBadge" class="notification-badge" style="display:none;">0</span>
+    </a>
+    <a href="#" class="nav-link" data-section="sectionImports"><i class="bi bi-globe2"></i>Import Requests</a>
+    <a href="#" class="nav-link" data-section="sectionUsers"><i class="bi bi-people"></i>Users</a>
+  </nav>
+  <div class="sidebar-section-title">Settings</div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-link" data-section="sectionZones"><i class="bi bi-map"></i>Pickup Zones</a>
+  </nav>
+
+  <div style="position:absolute;bottom:0;width:100%;padding:20px;border-top:1px solid rgba(201,168,76,0.1);background:var(--black-card);">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:15px;">
+      <div class="avatar-circle" id="adminAvatar" style="flex-shrink:0;"></div>
+      <div>
+        <div style="font-weight:700;color:var(--white);font-size:0.9rem;" id="adminName">Admin</div>
+        <div style="font-size:0.72rem;color:var(--gold);letter-spacing:1px;">ADMINISTRATOR</div>
+      </div>
+    </div>
+    <button onclick="logoutUser()" class="btn btn-dark-glass w-100 btn-sm">
+      <i class="bi bi-box-arrow-left me-2"></i>Logout
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="dashboard-main">
+  <div class="dashboard-topbar">
+    <div style="display:flex;align-items:center;gap:15px;">
+      <button class="btn btn-dark-glass btn-sm d-lg-none" onclick="toggleSidebar()"><i class="bi bi-list fs-5"></i></button>
+      <h5 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--white);margin:0;font-size:1.2rem;">Admin Dashboard</h5>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="btn btn-gold btn-sm px-3" onclick="openAddCarModal()"><i class="bi bi-plus-lg me-1"></i>Add Car</button>
+      <div class="avatar-circle" style="width:36px;height:36px;font-size:0.85rem;" id="adminAvatarTop"></div>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+
+    <!-- DASHBOARD HOME -->
+    <div id="sectionDashboard" class="admin-section">
+      <div class="row g-4 mb-4">
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div><div class="stat-label">Total Cars</div><div class="stat-number" id="statTotalCars">0</div></div>
+              <div class="stat-icon" style="background:rgba(201,168,76,0.1);color:var(--gold);"><i class="bi bi-car-front"></i></div>
+            </div>
+            <div style="margin-top:10px;font-size:0.8rem;color:var(--gray);"><span style="color:#2ECC71;"><i class="bi bi-circle-fill" style="font-size:0.45rem;"></i> <span id="statAvailable">0</span> Available</span></div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div><div class="stat-label">Total Bookings</div><div class="stat-number" id="statBookings">0</div></div>
+              <div class="stat-icon" style="background:rgba(52,152,219,0.1);color:#3498DB;"><i class="bi bi-calendar-check"></i></div>
+            </div>
+            <div style="margin-top:10px;font-size:0.8rem;color:var(--gray);">Pending: <span style="color:#F39C12;font-weight:700;" id="statPending">0</span></div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div><div class="stat-label">Revenue</div><div class="stat-number" id="statRevenue" style="font-size:1.4rem;">GH₵0</div></div>
+              <div class="stat-icon" style="background:rgba(46,204,113,0.1);color:#2ECC71;"><i class="bi bi-cash-coin"></i></div>
+            </div>
+            <div style="margin-top:10px;font-size:0.8rem;color:var(--gray);">Sales: <span id="statSales">0</span></div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div><div class="stat-label">Users</div><div class="stat-number" id="statUsers">0</div></div>
+              <div class="stat-icon" style="background:rgba(155,89,182,0.1);color:#9B59B6;"><i class="bi bi-people"></i></div>
+            </div>
+            <div style="margin-top:10px;font-size:0.8rem;color:var(--gray);">Import Requests: <span id="statImports">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="dashboard-table">
+            <div style="padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+              <h6 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--white);margin:0;">Recent Bookings</h6>
+              <button onclick="showSection('sectionBookings')" class="btn btn-sm btn-outline-gold">View All</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-borderless">
+                <thead><tr><th>ID</th><th>Customer</th><th>Car</th><th>Total</th><th>Status</th></tr></thead>
+                <tbody id="recentBookingsBody"><tr><td colspan="5" class="text-center py-4" style="color:var(--gray);">No bookings yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="stat-card" style="cursor:pointer;height:100%;min-height:160px;" onclick="openAddCarModal()">
+            <div style="text-align:center;padding:20px 0;">
+              <i class="bi bi-plus-circle" style="font-size:2.5rem;color:var(--gold);margin-bottom:12px;display:block;"></i>
+              <div style="font-weight:700;color:var(--white);font-size:1rem;margin-bottom:5px;">Add New Car</div>
+              <p style="font-size:0.82rem;color:var(--gray);margin:0;">Upload a car with multiple images for rentals or sales</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANAGE CARS -->
+    <div id="sectionCars" class="admin-section" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h5 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--white);margin:0;">Fleet Management</h5>
+          <p style="color:var(--gray);font-size:0.85rem;margin:4px 0 0;">Add, edit, and manage all car listings</p>
+        </div>
+        <button class="btn btn-gold px-4" onclick="openAddCarModal()"><i class="bi bi-plus-lg me-2"></i>Add New Car</button>
+      </div>
+      <div class="dashboard-table">
+        <div class="table-responsive">
+          <table class="table table-borderless">
+            <thead><tr><th>Car</th><th>Type</th><th>Pricing</th><th>Listing</th><th>Status</th><th>Images</th><th>Actions</th></tr></thead>
+            <tbody id="carsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKINGS -->
+    <div id="sectionBookings" class="admin-section" style="display:none;">
+      <div style="margin-bottom:25px;">
+        <h5 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--white);margin:0 0 15px;">Booking Management</h5>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-gold" data-booking-filter="all">All</button>
+          <button class="btn btn-sm btn-dark-glass" data-booking-filter="pending">Pending</button>
+          <button class="btn btn-sm btn-dark-glass" data-booking-filter="approved">Approved</button>
+          <button class="btn btn-sm btn-dark-glass" data-booking-filter="cancelled">Cancelled</button>
+          <button class="btn btn-sm btn-dark-glass" data-booking-filter="rejected">Rejected</button>
+        </div>
+      </div>
+      <div class="dashboard-table">
+        <div class="table-responsive">
+          <table class="table table-borderless">
+            <thead><tr><th>Booking ID</th><th>Customer</th><th>Car</th><th>Dates</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="bookingsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPORTS -->
+    <div id="sectionImports" class="admin-section" style="display:none;">
+      <h5 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--white);margin:0 0 20px;">Import Requests</h5>
+      <div class="dashboard-table">
+        <div class="table-responsive">
+          <table class="table table-borderless">
+            <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Car Model</th><th>Budget</th><th>Date</th></tr></thead>
+            <tbody id="importsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div id="sectionUsers" class="admin-section" style="display:none;">
+      <h5 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--white);margin:0 0 20px;">Registered Users</h5>
+      <div class="dashboard-table">
+        <div class="table-responsive">
+          <table class="table table-borderless">
+            <thead><tr><th>User</th><th>Phone</th><th>Bookings</th><th>Joined</th><th>Status</th></tr></thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PURCHASE REQUESTS -->
+    <div id="sectionPurchases" class="admin-section" style="display:none;">
+      <h5 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--white);margin:0 0 20px;">Car Purchase Requests</h5>
+      <div class="dashboard-table">
+        <div class="table-responsive">
+          <table class="table table-borderless">
+            <thead><tr><th>ID</th><th>Customer</th><th>Car</th><th>Phone</th><th>Price</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody id="purchaseRequestsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- AIRPORT PICKUPS -->
+    <div id="sectionAirportPickups" class="admin-section" style="display:none;">
+      <h5 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--white);margin:0 0 20px;">Airport Pickup Requests</h5>
+      <div class="dashboard-table">
+        <div class="table-responsive">
+          <table class="table table-borderless">
+            <thead><tr><th>ID</th><th>Customer</th><th>Phone</th><th>Date</th><th>Flight</th><th>Destination</th><th>Price</th><th>Status</th><th>Payment</th><th>Action</th></tr></thead>
+            <tbody id="airportPickupsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PICKUP ZONES -->
+    <div id="sectionZones" class="admin-section" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h5 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--white);margin:0;">Airport Pickup Zones Management</h5>
+          <p style="color:var(--gray);font-size:0.85rem;margin:4px 0 0;">Edit zone names, covered areas, and pricing for airport pickups</p>
+        </div>
+        <button class="btn btn-gold px-4" onclick="addNewZone()">
+          <i class="bi bi-plus-lg me-2"></i>Add New Zone
+        </button>
+      </div>
+      
+      <div class="dashboard-table">
+        <div class="table-responsive">
+          <table class="table table-borderless">
+            <thead>
+              <tr>
+                <th>Zone Name</th>
+                <th>Covered Areas (comma-separated)</th>
+                <th>Price (GH₵)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="zonesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      
+      <div style="margin-top:20px;padding:15px;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);border-radius:10px;">
+        <div style="font-size:0.75rem;color:var(--gold);font-weight:700;margin-bottom:8px;letter-spacing:1px;">ZONE MANAGEMENT TIPS</div>
+        <ul style="color:var(--gray);font-size:0.78rem;padding-left:14px;margin:0;line-height:1.9;">
+          <li>Click on any field to edit zone information directly</li>
+          <li>Enter areas as comma-separated values (e.g., "Madina, Achimota, Adenta")</li>
+          <li>Prices are shown in Ghana Cedis (GH₵)</li>
+          <li>Use "Save" to apply changes or "Reset" to undo edits</li>
+          <li>Zone changes immediately affect user pricing display</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADD/EDIT CAR MODAL -->
+<div class="modal fade modal-dark" id="carModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalCarTitle">Add New Car</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form id="carForm" novalidate>
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <h6 style="color:var(--gold);font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;">Car Information</h6>
+              <div class="row g-3">
+                <div class="col-md-8">
+                  <label class="form-label" style="color:var(--gray);font-size:0.82rem;">Car Name / Model *</label>
+                  <input type="text" id="carName" class="form-control form-control-dark" placeholder="e.g. Toyota Land Cruiser" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" style="color:var(--gray);font-size:0.82rem;">Year *</label>
+                  <input type="number" id="carYear" class="form-control form-control-dark" placeholder="e.g. 2023" min="1990" max="2026" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" style="color:var(--gray);font-size:0.82rem;">Car Type *</label>
+                  <select id="carType" class="form-select form-select-dark" required>
+                    <option value="sedan">Sedan</option>
+                    <option value="suv">SUV</option>
+                    <option value="luxury">Luxury</option>
+                    <option value="van">Van / Minivan</option>
+                    <option value="coupe">Coupe</option>
+                    <option value="pickup">Pickup Truck</option>
+                    <option value="convertible">Convertible</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" style="color:var(--gray);font-size:0.82rem;">Fuel Type</label>
+                  <select id="carFuel" class="form-select form-select-dark">
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="Electric">Electric</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" style="color:var(--gray);font-size:0.82rem;">Transmission</label>
+                  <select id="carTransmission" class="form-select form-select-dark">
+                    <option value="Automatic">Automatic</option>
+                    <option value="Manual">Manual</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" style="color:var(--gray);font-size:0.82rem;">Seats</label>
+                  <select id="carSeats" class="form-select form-select-dark">
+                    <option value="2">2</option><option value="4">4</option>
+                    <option value="5" selected>5</option><option value="7">7</option>
+                    <option value="8">8</option><option value="9">9</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" style="color:var(--gray);font-size:0.82rem;">Color</label>
+                  <input type="text" id="carColor" class="form-control form-control-dark" placeholder="e.g. Midnight Black">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" style="color:var(--gray);font-size:0.82rem;">Mileage</label>
+                  <input type="text" id="carMileage" class="form-control form-control-dark" placeholder="e.g. 25,000 km">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" style="color:var(--gray);font-size:0.82rem;">Listing Type *</label>
+                  <select id="carListing" class="form-select form-select-dark" onchange="togglePricingFields()" required>
+                    <option value="rental">For Rent Only</option>
+                    <option value="sale">For Sale Only</option>
+                    <option value="both">Both (Rent &amp; Sale)</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" style="color:var(--gray);font-size:0.82rem;">Description</label>
+                  <textarea id="carDescription" class="form-control form-control-dark" rows="3" placeholder="Brief description, features, condition..."></textarea>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input type="checkbox" id="carAvailable" class="form-check-input" checked>
+                    <label class="form-check-label" for="carAvailable" style="color:var(--gray);font-size:0.9rem;">Mark as Available</label>
+                  </div>
+                </div>
+              </div>
+
+              <h6 style="color:var(--gold);font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin:22px 0 15px;">Pricing</h6>
+              <div id="rentalPricingFields">
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label" style="color:var(--gray);font-size:0.82rem;">Daily Rate (GH₵) *</label>
+                    <input type="number" id="carPriceDaily" class="form-control form-control-dark" placeholder="500">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" style="color:var(--gray);font-size:0.82rem;">Weekly Rate (GH₵)</label>
+                    <input type="number" id="carPriceWeekly" class="form-control form-control-dark" placeholder="2800">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" style="color:var(--gray);font-size:0.82rem;">Monthly Rate (GH₵)</label>
+                    <input type="number" id="carPriceMonthly" class="form-control form-control-dark" placeholder="8000">
+                  </div>
+                </div>
+              </div>
+              <div id="salePricingFields" style="display:none;">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" style="color:var(--gray);font-size:0.82rem;">Sale Price (GH₵) *</label>
+                    <input type="number" id="carSalePrice" class="form-control form-control-dark" placeholder="250000">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Image Upload Column -->
+            <div class="col-lg-5">
+              <h6 style="color:var(--gold);font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;">
+                Car Images <span style="color:var(--gray);font-weight:400;">(up to 8)</span>
+              </h6>
+              <div class="upload-area" id="uploadArea">
+                <i class="bi bi-cloud-upload d-block mb-2" style="font-size:2.5rem;"></i>
+                <p style="font-size:0.95rem;color:var(--white);font-weight:600;margin-bottom:5px;">Click or Drag &amp; Drop</p>
+                <p style="font-size:0.8rem;color:var(--gray);margin:0;">JPG, PNG, WEBP — up to 8 images</p>
+                <input type="file" id="carImages" multiple accept="image/*" style="display:none;">
+              </div>
+              <div id="imagePreviewGrid" class="image-preview-grid"></div>
+              <div style="margin-top:12px;padding:12px;background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.1);border-radius:10px;">
+                <div style="font-size:0.75rem;color:var(--gold);font-weight:700;margin-bottom:5px;letter-spacing:1px;">TIPS</div>
+                <ul style="color:var(--gray);font-size:0.78rem;padding-left:14px;margin:0;line-height:1.9;">
+                  <li>First image is the main thumbnail</li>
+                  <li>Include front, side, rear, and interior</li>
+                  <li>Good lighting improves bookings</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-dark-glass" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-gold px-5" onclick="saveCar()">
+          <i class="bi bi-check2-circle me-2"></i>Save Car
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="https://wa.me/233559080569" target="_blank" class="whatsapp-float"><i class="bi bi-whatsapp"></i></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script src="auth.js"></script>
+<script src="admin-dashboard.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    // Sync avatar
+    const sideAv = document.getElementById('adminAvatar');
+    const topAv = document.getElementById('adminAvatarTop');
+    if (sideAv && topAv) topAv.textContent = sideAv.textContent;
+
+    // Recent bookings
+    const tbody = document.getElementById('recentBookingsBody');
+    if (!tbody) return;
+    const bookings = JSON.parse(localStorage.getItem('pag_bookings')||'[]').slice(-6).reverse();
+    const cars = JSON.parse(localStorage.getItem('pag_cars')||'[]');
+    if (!bookings.length) return;
+    tbody.innerHTML = bookings.map(b => {
+      const car = cars.find(c => c.id === b.carId)||{};
+      return `<tr>
+        <td><span style="color:var(--gold);font-weight:700;">#${b.bookingId}</span></td>
+        <td>${b.userName}</td><td>${car.name||'Unknown'}</td>
+        <td>GH₵ ${parseFloat(b.totalPrice||0).toLocaleString()}</td>
+        <td><span class="status-${b.status}">${b.status.charAt(0).toUpperCase()+b.status.slice(1)}</span></td>
+      </tr>`;
+    }).join('');
+  }, 300);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard | Prestige Auto Group</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- ══════════════════ SIDEBAR ══════════════════ -->
+<div class="dashboard-sidebar">
+  <div class="dashboard-sidebar-header">
+    <div class="sidebar-brand">PRESTIGE<span style="color:var(--white);">.</span>AUTO</div>
+    <div style="font-size:0.75rem;color:var(--gray);margin-top:4px;letter-spacing:1px;">MY ACCOUNT</div>
+  </div>
+
+  <!-- User info pill -->
+  <div style="padding:15px 20px;border-bottom:1px solid rgba(201,168,76,0.08);">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="avatar-circle" id="userAvatar" style="width:42px;height:42px;font-size:1.1rem;">U</div>
+      <div>
+        <div style="font-weight:700;color:var(--white);font-size:0.9rem;" id="userFullName">User</div>
+        <div style="font-size:0.72rem;color:var(--gold);">Premium Member</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-title">Explore</div>
+    <a href="#" class="nav-link" data-section="sectionCars">
+      <i class="bi bi-car-front"></i> Browse Cars
+    </a>
+    <div class="sidebar-section-title">My Account</div>
+    <a href="#" class="nav-link" data-section="sectionBookings">
+      <i class="bi bi-calendar-check"></i> My Bookings
+      <span id="bookingsBadge" style="margin-left:auto;background:rgba(201,168,76,0.2);color:var(--gold);font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:100px;display:none;"></span>
+    </a>
+    <a href="#" class="nav-link" data-section="sectionPurchases">
+      <i class="bi bi-bag-check"></i> My Purchases
+    </a>
+    <a href="#" class="nav-link" data-section="sectionAirportPickup">
+      <i class="bi bi-airplane"></i> Airport Pickup
+    </a>
+    <a href="#" class="nav-link" data-section="sectionImport">
+      <i class="bi bi-globe2"></i> Request Import
+    </a>
+    <a href="#" class="nav-link" data-section="sectionContact">
+      <i class="bi bi-chat-dots"></i> Contact Admin
+    </a>
+    <a href="#" class="nav-link" data-section="sectionProfile">
+      <i class="bi bi-person-gear"></i> My Profile
+    </a>
+    <div class="sidebar-section-title">Navigation</div>
+    <a href="index.html" class="nav-link">
+      <i class="bi bi-house"></i> Back to Site
+    </a>
+    <a href="#" class="nav-link" onclick="logoutUser()">
+      <i class="bi bi-box-arrow-left"></i> Logout
+    </a>
+  </nav>
+</div>
+
+<!-- ══════════════════ MAIN ══════════════════ -->
+<div class="dashboard-main">
+
+  <!-- Topbar -->
+  <div class="dashboard-topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-dark-glass btn-sm d-lg-none" onclick="toggleSidebar()">
+        <i class="bi bi-list" style="font-size:1.2rem;"></i>
+      </button>
+      <div>
+        <div style="font-weight:700;color:var(--white);font-size:0.95rem;">
+          Hello, <span id="userDisplayName">there</span> 👋
+        </div>
+        <div style="font-size:0.75rem;color:var(--gray);">Welcome to your Prestige dashboard</div>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <a href="rentals.html" class="btn btn-gold btn-sm px-3 d-none d-md-inline-flex">
+        <i class="bi bi-car-front me-1"></i>Rent Now
+      </a>
+      <button onclick="logoutUser()" class="btn btn-sm btn-dark-glass">
+        <i class="bi bi-box-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+
+    <!-- ── BROWSE CARS ── -->
+    <div id="sectionCars" class="user-section">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+          <h2 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--white);margin:0 0 4px;">Available Cars</h2>
+          <p style="color:var(--gray);font-size:0.9rem;margin:0;">Browse our fleet — cars are synced live from admin uploads.</p>
+        </div>
+        <!-- Mini Stats -->
+        <div class="d-flex gap-3">
+          <div style="text-align:center;background:var(--black-card);border:1px solid rgba(201,168,76,0.1);border-radius:12px;padding:12px 20px;">
+            <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800;color:var(--gold);" id="myBookingsCount">0</div>
+            <div style="font-size:0.72rem;color:var(--gray);">Bookings</div>
+          </div>
+          <div style="text-align:center;background:var(--black-card);border:1px solid rgba(201,168,76,0.1);border-radius:12px;padding:12px 20px;">
+            <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800;color:var(--gold);" id="myPurchasesCount">0</div>
+            <div style="font-size:0.72rem;color:var(--gray);">Purchases</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar mb-4">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-4">
+            <label class="form-label">Search</label>
+            <input type="text" id="carSearch" class="form-control form-control-dark" placeholder="Search by name or year...">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Listing Type</label>
+            <select id="filterListing" class="form-select form-select-dark">
+              <option value="all">All Listings</option>
+              <option value="rental">Rentals Only</option>
+              <option value="sale">For Sale Only</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Car Type</label>
+            <select id="filterType" class="form-select form-select-dark">
+              <option value="all">All Types</option>
+              <option value="sedan">Sedan</option>
+              <option value="suv">SUV</option>
+              <option value="luxury">Luxury</option>
+              <option value="van">Van</option>
+              <option value="pickup">Pickup</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-gold w-100 py-2" onclick="applyCarFilters()">Filter</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4" id="carsGrid">
+        <div class="col-12 text-center py-5" style="color:var(--gray);">
+          <i class="bi bi-car-front" style="font-size:3rem;color:rgba(201,168,76,0.15);display:block;margin-bottom:15px;"></i>
+          No cars available yet. Check back soon!
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MY BOOKINGS ── -->
+    <div id="sectionBookings" class="user-section" style="display:none;">
+      <div class="mb-4">
+        <h2 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--white);margin:0 0 5px;">My Bookings</h2>
+        <p style="color:var(--gray);font-size:0.9rem;margin:0;">Track the status of your rental bookings.</p>
+      </div>
+      <div id="bookingsContainer"></div>
+    </div>
+
+    <!-- ── MY PURCHASES ── -->
+    <div id="sectionPurchases" class="user-section" style="display:none;">
+      <div class="mb-4">
+        <h2 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--white);margin:0 0 5px;">My Purchases</h2>
+        <p style="color:var(--gray);font-size:0.9rem;margin:0;">Cars you've purchased or requested to buy.</p>
+      </div>
+      <div id="purchasesContainer"></div>
+    </div>
+
+    <!-- ── IMPORT REQUEST ── -->
+    <div id="sectionImport" class="user-section" style="display:none;">
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <div class="mb-4">
+            <h2 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--white);margin:0 0 5px;">Request Car Import</h2>
+            <p style="color:var(--gray);font-size:0.9rem;margin:0;">Can't find your dream car? Let us source it for you globally.</p>
+          </div>
+          <div class="form-card">
+            <form id="importForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Full Name *</label>
+                  <input type="text" id="importName" class="form-control form-control-dark" placeholder="Your full name" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Phone *</label>
+                  <input type="tel" id="importPhone" class="form-control form-control-dark" placeholder="+233 XX XXX XXXX" required>
+                </div>
+                <div class="col-md-8">
+                  <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Car Model *</label>
+                  <input type="text" id="importModel" class="form-control form-control-dark" placeholder="e.g. BMW X5 M Sport" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Year *</label>
+                  <input type="number" id="importYear" class="form-control form-control-dark" placeholder="2022" min="2000" max="2026" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Budget (GH₵) *</label>
+                  <input type="number" id="importBudget" class="form-control form-control-dark" placeholder="Your budget" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Preferred Country</label>
+                  <select id="importCountry" class="form-select form-select-dark">
+                    <option value="">Any</option>
+                    <option>UK</option><option>USA</option><option>Japan</option>
+                    <option>Germany</option><option>UAE</option><option>Canada</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Additional Notes</label>
+                  <textarea id="importNotes" class="form-control form-control-dark" rows="4" placeholder="Color, trim level, specific features..."></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-gold w-100 py-3 mt-4" style="font-size:1rem;">
+                <i class="bi bi-globe2 me-2"></i>Submit Import Request
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CONTACT ADMIN ── -->
+    <div id="sectionContact" class="user-section" style="display:none;">
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <div class="mb-4">
+            <h2 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--white);margin:0 0 5px;">Contact Admin</h2>
+            <p style="color:var(--gray);font-size:0.9rem;margin:0;">Send a message to our team. We respond within 2 hours.</p>
+          </div>
+          <div class="form-card">
+            <form id="contactAdminForm" novalidate>
+              <div class="mb-3">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Subject</label>
+                <select id="msgSubject" class="form-select form-select-dark" required>
+                  <option value="">Select a subject</option>
+                  <option>Booking Enquiry</option>
+                  <option>Payment Issue</option>
+                  <option>Car Condition Report</option>
+                  <option>Import Enquiry</option>
+                  <option>General Question</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="mb-4">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Message</label>
+                <textarea id="msgBody" class="form-control form-control-dark" rows="6" placeholder="Type your message here..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold w-100 py-3" style="font-size:1rem;">
+                <i class="bi bi-send me-2"></i>Send Message
+              </button>
+            </form>
+            <div class="mt-4" style="text-align:center;">
+              <div style="color:var(--gray);font-size:0.85rem;margin-bottom:15px;">Or reach us directly:</div>
+              <a href="https://wa.me/233559080569" target="_blank" class="btn btn-outline-gold px-4">
+                <i class="bi bi-whatsapp me-2"></i>WhatsApp Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROFILE ── -->
+    <div id="sectionProfile" class="user-section" style="display:none;">
+      <div class="row justify-content-center">
+        <div class="col-lg-6">
+          <div class="mb-4">
+            <h2 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--white);margin:0 0 5px;">My Profile</h2>
+            <p style="color:var(--gray);font-size:0.9rem;margin:0;">Manage your account information.</p>
+          </div>
+
+          <!-- Avatar display -->
+          <div style="text-align:center;margin-bottom:30px;">
+            <div class="avatar-circle" id="profileAvatar" style="width:80px;height:80px;font-size:2rem;margin:0 auto 15px;">U</div>
+            <div style="font-size:0.8rem;color:var(--gray);">Premium Member</div>
+          </div>
+
+          <div class="form-card">
+            <form onsubmit="saveProfile(event)" novalidate>
+              <div class="mb-3">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Full Name</label>
+                <input type="text" id="profileName" class="form-control form-control-dark" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Email Address</label>
+                <input type="email" id="profileEmail" class="form-control form-control-dark" disabled style="opacity:0.6;">
+                <div style="font-size:0.75rem;color:var(--gray);margin-top:5px;"><i class="bi bi-lock me-1"></i>Email cannot be changed</div>
+              </div>
+              <div class="mb-4">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Phone Number</label>
+                <input type="tel" id="profilePhone" class="form-control form-control-dark" placeholder="+233 XX XXX XXXX">
+              </div>
+              <button type="submit" class="btn btn-gold w-100 py-2">
+                <i class="bi bi-check-circle me-2"></i>Save Changes
+              </button>
+            </form>
+          </div>
+
+          <!-- Quick actions -->
+          <div class="row g-3 mt-3">
+            <div class="col-6">
+              <div class="feature-card text-center" onclick="showSection('sectionBookings')" style="cursor:pointer;">
+                <i class="bi bi-calendar-check" style="font-size:1.8rem;color:var(--gold);margin-bottom:10px;display:block;"></i>
+                <div style="font-weight:700;color:var(--white);font-size:0.9rem;">My Bookings</div>
+                <div style="color:var(--gold);font-size:0.85rem;" id="myActiveBookings">0 Active</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="feature-card text-center" onclick="showSection('sectionImport')" style="cursor:pointer;">
+                <i class="bi bi-globe2" style="font-size:1.8rem;color:var(--gold);margin-bottom:10px;display:block;"></i>
+                <div style="font-weight:700;color:var(--white);font-size:0.9rem;">Import a Car</div>
+                <div style="color:var(--gray);font-size:0.85rem;">Source globally</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AIRPORT PICKUP ── -->
+    <div id="sectionAirportPickup" class="user-section" style="display:none;">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="mb-4">
+            <h4 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--gold);margin-bottom:8px;">Airport Pickup Service</h4>
+            <p style="color:var(--gray);margin:0;">Request pickup from Kotoka International Airport to your destination in Accra</p>
+          </div>
+          
+          <form id="airportPickupForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Pickup Date *</label>
+                <input type="date" id="pickupDate" class="form-control form-control-dark" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Pickup Time *</label>
+                <input type="time" id="pickupTime" class="form-control form-control-dark" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Flight Number *</label>
+                <input type="text" id="flightNumber" class="form-control form-control-dark" placeholder="e.g. BA123" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Destination Area *</label>
+                <select id="destinationZone" class="form-select form-select-dark" required>
+                  <option value="">Select your destination area</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Specific Address</label>
+                <input type="text" id="specificAddress" class="form-control form-control-dark" placeholder="House number, street name, landmark">
+              </div>
+              <div class="col-12">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Special Instructions</label>
+                <textarea id="specialInstructions" class="form-control form-control-dark" rows="2" placeholder="Any special requirements or notes"></textarea>
+              </div>
+              <div class="col-12">
+                <div class="alert" style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);color:var(--gold);border-radius:10px;">
+                  <div style="font-weight:700;margin-bottom:5px;">Pricing Information</div>
+                  <div id="pricingInfo" style="font-size:0.9rem;">Select a destination area to see pricing</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-gold px-5">
+                  <i class="bi bi-send me-2"></i>Request Pickup
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+        
+        <div class="col-lg-4">
+          <div class="stat-card">
+            <h6 style="color:var(--gold);font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;">Your Pickup Requests</h6>
+            <div id="userPickupRequests"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end dashboard-content -->
+</div><!-- end dashboard-main -->
+
+<!-- ══════════════════ CAR DETAIL MODAL ══════════════════ -->
+<div class="modal fade modal-dark" id="carDetailModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Vehicle Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4" id="carDetailBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PAYMENT MODAL ══════════════════ -->
+<div class="modal fade modal-dark" id="paymentModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Complete Payment</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div id="paymentDetails" class="mb-4"></div>
+        
+        <form id="paymentForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Payment Method *</label>
+            <div class="btn-group w-100" role="group">
+              <input type="radio" class="btn-check" name="paymentMethod" id="momoPayment" value="momo" required>
+              <label class="btn btn-outline-gold" for="momoPayment">
+                <i class="bi bi-phone me-2"></i>Mobile Money
+              </label>
+              
+              <input type="radio" class="btn-check" name="paymentMethod" id="cardPayment" value="card" required>
+              <label class="btn btn-outline-gold" for="cardPayment">
+                <i class="bi bi-credit-card me-2"></i>Card Payment
+              </label>
+            </div>
+          </div>
+          
+          <!-- Mobile Money Fields -->
+          <div id="momoFields" style="display:none;">
+            <div class="mb-3">
+              <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Mobile Network *</label>
+              <select class="form-select form-select-dark" id="momoNetwork" required>
+                <option value="">Select Network</option>
+                <option value="mtn">MTN Mobile Money</option>
+                <option value="vodafone">Vodafone Cash</option>
+                <option value="airteltigo">AirtelTigo Money</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Phone Number *</label>
+              <input type="tel" class="form-control form-control-dark" id="momoNumber" placeholder="024XXXXXXX" required>
+            </div>
+          </div>
+          
+          <!-- Card Fields -->
+          <div id="cardFields" style="display:none;">
+            <div class="mb-3">
+              <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Card Number *</label>
+              <input type="text" class="form-control form-control-dark" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Expiry Date *</label>
+                <input type="text" class="form-control form-control-dark" id="cardExpiry" placeholder="MM/YY" maxlength="5" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">CVV *</label>
+                <input type="text" class="form-control form-control-dark" id="cardCVV" placeholder="123" maxlength="3" required>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Email for Receipt</label>
+            <input type="email" class="form-control form-control-dark" id="receiptEmail" placeholder="your@email.com">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-dark-glass" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-gold px-5" onclick="processPayment()">
+          <i class="bi bi-lock me-2"></i>Pay Now
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/233559080569?text=Hello%20Prestige%20Auto%20Group,%20I%20want%20to%20make%20an%20enquiry" target="_blank" class="whatsapp-float">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script src="auth.js"></script>
+<script src="user-dashboard.js"></script>
+<script>
+// Update bookings badge
+function updateBookingsBadge() {
+  const user = JSON.parse(localStorage.getItem('pag_current_user')||'null');
+  if (!user) return;
+  const badge = document.getElementById('bookingsBadge');
+  const count = JSON.parse(localStorage.getItem('pag_bookings')||'[]').filter(b=>b.userId===user.id).length;
+  if (badge) { badge.textContent = count; badge.style.display = count>0?'inline':'none'; }
+}
+document.addEventListener('DOMContentLoaded', updateBookingsBadge);
+</script>
+</body>
+</html>

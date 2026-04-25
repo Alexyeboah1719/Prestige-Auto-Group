@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Sales | Prestige Auto Group</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-prestige navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-logo" href="index.html">PRESTIGE<span>.</span>AUTO</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="rentals.html">Rentals</a></li>
+        <li class="nav-item"><a class="nav-link active" href="sales.html">Car Sales</a></li>
+        <li class="nav-item"><a class="nav-link" href="import.html">Import Request</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2" id="navLoginLink">
+        <a href="login.html" class="btn btn-outline-gold btn-sm px-3">Login</a>
+        <a href="signup.html" class="btn btn-gold btn-sm px-3">Sign Up</a>
+      </div>
+      <div class="d-none align-items-center gap-3" id="navUserMenu" style="display:none!important;">
+        <a href="user-dashboard.html" class="btn btn-outline-gold btn-sm px-3">Dashboard</a>
+        <div class="avatar-circle" id="navUserAvatar"></div>
+        <button onclick="logoutUser()" class="btn btn-sm btn-dark-glass">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">Car Sales</li>
+      </ol>
+    </nav>
+    <div class="section-tag">Buy Now</div>
+    <h1 class="page-hero-title">Cars for Sale</h1>
+    <p style="color:var(--gray);max-width:500px;margin-top:10px;">Owning your dream car has never been easier. Browse our verified inventory.</p>
+  </div>
+</section>
+
+<section class="section-padding pt-4">
+  <div class="container">
+    <div class="filter-bar reveal">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label">Search</label>
+          <input type="text" id="searchInput" class="form-control form-control-dark" placeholder="Search car name or year...">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Car Type</label>
+          <select id="typeFilter" class="form-select form-select-dark">
+            <option value="all">All Types</option>
+            <option value="sedan">Sedan</option>
+            <option value="suv">SUV</option>
+            <option value="luxury">Luxury</option>
+            <option value="van">Van</option>
+            <option value="pickup">Pickup</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Max Price</label>
+          <select id="priceFilter" class="form-select form-select-dark">
+            <option value="all">Any Price</option>
+            <option value="50000">Up to GH₵50,000</option>
+            <option value="100000">Up to GH₵100,000</option>
+            <option value="200000">Up to GH₵200,000</option>
+            <option value="500000">Up to GH₵500,000</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-gold w-100 py-2" onclick="applyFilters()">
+            <i class="bi bi-funnel me-1"></i>Filter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="resultsCount" style="color:var(--gray);font-size:0.9rem;margin-bottom:20px;"></div>
+    <div class="row g-4" id="salesGrid"></div>
+  </div>
+</section>
+
+<!-- Car Detail Modal -->
+<div class="modal fade modal-dark" id="carDetailModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Vehicle Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4" id="carDetailBody"></div>
+    </div>
+  </div>
+</div>
+
+<a href="https://wa.me/233559080569?text=Hello,%20I%27m%20interested%20in%20buying%20a%20car" target="_blank" class="whatsapp-float">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script>
+let allSaleCars = [];
+let currentUser = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+  currentUser = JSON.parse(localStorage.getItem('pag_current_user') || 'null');
+  const cars = JSON.parse(localStorage.getItem('pag_cars') || '[]');
+  allSaleCars = cars.filter(c => (c.listing === 'sale' || c.listing === 'both') && c.available !== false);
+  renderCars(allSaleCars);
+  document.getElementById('searchInput').addEventListener('input', applyFilters);
+});
+
+function applyFilters() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const type = document.getElementById('typeFilter').value;
+  const maxPrice = document.getElementById('priceFilter').value;
+  let filtered = allSaleCars;
+  if (search) filtered = filtered.filter(c => c.name.toLowerCase().includes(search) || c.year.toString().includes(search));
+  if (type !== 'all') filtered = filtered.filter(c => c.type === type);
+  if (maxPrice !== 'all') filtered = filtered.filter(c => c.salePrice <= parseInt(maxPrice));
+  renderCars(filtered);
+}
+window.applyFilters = applyFilters;
+
+function renderCars(cars) {
+  const grid = document.getElementById('salesGrid');
+  const count = document.getElementById('resultsCount');
+  if (count) count.textContent = `Showing ${cars.length} car${cars.length !== 1 ? 's' : ''} for sale`;
+  
+  if (!cars.length) {
+    grid.innerHTML = `<div class="col-12"><div class="empty-state">
+      <i class="bi bi-bag-x" style="font-size:3rem;color:rgba(201,168,76,0.15);display:block;margin-bottom:15px;"></i>
+      <p style="color:var(--gray);">No cars for sale match your filters.</p>
+    </div></div>`;
+    return;
+  }
+  
+  grid.innerHTML = cars.map(car => `
+    <div class="col-xl-4 col-md-6 reveal">
+      <div class="car-card h-100">
+        <div class="car-card-image-wrap" onclick="openCarDetail('${car.id}')">
+          <img src="${car.images[0]}" alt="${car.name}" loading="lazy">
+          <span class="car-badge badge-sale" style="position:absolute;">For Sale</span>
+          ${car.images.length > 1 ? `<div style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.6);color:#fff;font-size:0.7rem;padding:3px 8px;border-radius:20px;"><i class="bi bi-images"></i> ${car.images.length}</div>` : ''}
+        </div>
+        <div class="car-card-body">
+          <div class="car-year">${car.year}</div>
+          <div class="car-name">${car.name}</div>
+          <div class="car-specs">
+            <span class="car-spec"><i class="bi bi-fuel-pump"></i>${car.fuel||'Petrol'}</span>
+            <span class="car-spec"><i class="bi bi-gear"></i>${car.transmission||'Auto'}</span>
+            <span class="car-spec"><i class="bi bi-people"></i>${car.seats||5} Seats</span>
+            ${car.mileage ? `<span class="car-spec"><i class="bi bi-speedometer2"></i>${car.mileage}</span>` : ''}
+          </div>
+          ${car.description ? `<p style="font-size:0.82rem;color:var(--gray);margin:10px 0;line-height:1.5;">${car.description.slice(0,80)}${car.description.length>80?'...':''}</p>` : ''}
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:15px;">
+            <div class="car-price">GH₵ ${car.salePrice?.toLocaleString()}</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <button class="btn btn-gold flex-fill btn-sm" onclick="openCarDetail('${car.id}')"><i class="bi bi-eye me-1"></i>View</button>
+            <a href="https://wa.me/233559080569?text=Hello,%20I%20want%20to%20enquire%20about%20${encodeURIComponent(car.name+' '+car.year+' - GH₵'+car.salePrice?.toLocaleString())}" target="_blank" class="btn btn-outline-gold flex-fill btn-sm"><i class="bi bi-whatsapp me-1"></i>Enquire</a>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openCarDetail(carId) {
+  const car = JSON.parse(localStorage.getItem('pag_cars')||'[]').find(c => c.id === carId);
+  if (!car) return;
+  const body = document.getElementById('carDetailBody');
+  body.innerHTML = `
+    <div class="row g-4">
+      <div class="col-md-7">
+        <img id="mainCarImg" src="${car.images[0]}" class="car-gallery-main" alt="${car.name}">
+        <div class="car-gallery-thumbs mt-2">
+          ${car.images.map((img,i) => `<img src="${img}" class="${i===0?'active':''}" onclick="switchImg(this,'${img}')">`).join('')}
+        </div>
+      </div>
+      <div class="col-md-5">
+        <div style="color:var(--gold);font-size:0.75rem;font-weight:700;letter-spacing:2px;">${car.year}</div>
+        <h3 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--white);margin:8px 0 15px;">${car.name}</h3>
+        <div class="car-detail-section mb-3">
+          <div class="spec-row"><span class="spec-key">Type</span><span class="spec-val text-capitalize">${car.type}</span></div>
+          <div class="spec-row"><span class="spec-key">Fuel</span><span class="spec-val">${car.fuel||'Petrol'}</span></div>
+          <div class="spec-row"><span class="spec-key">Transmission</span><span class="spec-val">${car.transmission||'Automatic'}</span></div>
+          <div class="spec-row"><span class="spec-key">Seats</span><span class="spec-val">${car.seats||5}</span></div>
+          <div class="spec-row"><span class="spec-key">Color</span><span class="spec-val">${car.color||'N/A'}</span></div>
+          ${car.mileage?`<div class="spec-row"><span class="spec-key">Mileage</span><span class="spec-val">${car.mileage}</span></div>`:''}
+        </div>
+        ${car.description?`<p style="color:var(--gray);font-size:0.9rem;line-height:1.7;margin-bottom:20px;">${car.description}</p>`:''}
+        <div class="price-tag mb-4">GH₵ ${car.salePrice?.toLocaleString()}</div>
+        ${currentUser ? `<button class="btn btn-gold w-100 py-2 mb-2" onclick="purchaseCar('${car.id}')"><i class="bi bi-bag-check me-2"></i>Buy Now</button>` 
+        : `<a href="login.html" class="btn btn-gold w-100 py-2 mb-2"><i class="bi bi-lock me-2"></i>Login to Buy</a>`}
+        <a href="https://wa.me/233559080569?text=Hello,%20I%20am%20interested%20in%20buying%20the%20${encodeURIComponent(car.name+' '+car.year)}" target="_blank" class="btn btn-outline-gold w-100 py-2">
+          <i class="bi bi-whatsapp me-2"></i>Enquire via WhatsApp
+        </a>
+      </div>
+    </div>`;
+  new bootstrap.Modal(document.getElementById('carDetailModal')).show();
+}
+window.openCarDetail = openCarDetail;
+
+function switchImg(thumb, src) {
+  document.getElementById('mainCarImg').src = src;
+  document.querySelectorAll('.car-gallery-thumbs img').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+window.switchImg = switchImg;
+
+function purchaseCar(carId) {
+  if (!confirm('Submit purchase request? Our team will contact you to complete the transaction.')) return;
+  const car = JSON.parse(localStorage.getItem('pag_cars')||'[]').find(c => c.id === carId);
+  if (!car || !currentUser) return;
+  const purchases = JSON.parse(localStorage.getItem('pag_purchases')||'[]');
+  purchases.push({ id:'PUR'+Date.now().toString().slice(-6), userId:currentUser.id, userName:currentUser.name, carId:car.id, carName:car.name, year:car.year, price:car.salePrice, status:'pending', createdAt:new Date().toISOString() });
+  localStorage.setItem('pag_purchases', JSON.stringify(purchases));
+  bootstrap.Modal.getInstance(document.getElementById('carDetailModal')).hide();
+  showToast(`Purchase request submitted! We'll contact you at ${currentUser.phone} shortly. 🚗`, 'success', 'Purchase Request');
+}
+window.purchaseCar = purchaseCar;
+</script>
+</body>
+</html>

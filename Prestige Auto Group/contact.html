@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Prestige Auto Group</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-prestige navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-logo" href="index.html">PRESTIGE<span>.</span>AUTO</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="rentals.html">Rentals</a></li>
+        <li class="nav-item"><a class="nav-link" href="sales.html">Car Sales</a></li>
+        <li class="nav-item"><a class="nav-link" href="import.html">Import Request</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2" id="navLoginLink">
+        <a href="login.html" class="btn btn-outline-gold btn-sm px-3">Login</a>
+        <a href="signup.html" class="btn btn-gold btn-sm px-3">Sign Up</a>
+      </div>
+      <div class="d-none align-items-center gap-3" id="navUserMenu" style="display:none!important;">
+        <a href="user-dashboard.html" class="btn btn-outline-gold btn-sm px-3">Dashboard</a>
+        <div class="avatar-circle" id="navUserAvatar"></div>
+        <button onclick="logoutUser()" class="btn btn-sm btn-dark-glass">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="section-tag">Get In Touch</div>
+    <h1 class="page-hero-title">Contact Us</h1>
+    <p style="color:var(--gray);max-width:500px;margin-top:10px;">We're here to help. Reach out via any channel below and we'll get back to you swiftly.</p>
+  </div>
+</section>
+
+<section class="section-padding pt-5">
+  <div class="container">
+    <!-- Contact Info Cards -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-3 col-sm-6 reveal delay-1">
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+          <div>
+            <div class="contact-info-title">Phone</div>
+            <div class="contact-info-text">+233 200 000 000</div>
+            <div class="contact-info-text">+233 201 111 111</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 reveal delay-2">
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+          <div>
+            <div class="contact-info-title">Email</div>
+            <div class="contact-info-text">info@prestigeauto.gh</div>
+            <div class="contact-info-text">rentals@prestigeauto.gh</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 reveal delay-3">
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+          <div>
+            <div class="contact-info-title">Location</div>
+            <div class="contact-info-text">Osu Oxford Street</div>
+            <div class="contact-info-text">Accra, Ghana</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 reveal delay-4">
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="bi bi-clock"></i></div>
+          <div>
+            <div class="contact-info-title">Hours</div>
+            <div class="contact-info-text">Mon–Sat: 8am – 8pm</div>
+            <div class="contact-info-text">Sun: 10am – 5pm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-5">
+      <!-- Contact Form -->
+      <div class="col-lg-6 reveal">
+        <div class="form-card">
+          <h3 style="font-family:'Playfair Display',serif;font-weight:800;color:var(--white);margin-bottom:8px;">Send Us a Message</h3>
+          <p style="color:var(--gray);font-size:0.9rem;margin-bottom:30px;">We typically respond within 2 hours during business hours.</p>
+          
+          <form id="contactForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Your Name *</label>
+                <input type="text" id="contactName" class="form-control form-control-dark" placeholder="Full name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Phone *</label>
+                <input type="tel" id="contactPhone" class="form-control form-control-dark" placeholder="+233 XX XXX XXXX" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Email</label>
+                <input type="email" id="contactEmail" class="form-control form-control-dark" placeholder="your@email.com">
+              </div>
+              <div class="col-12">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Subject *</label>
+                <select id="contactSubject" class="form-select form-select-dark" required>
+                  <option value="">Select a subject</option>
+                  <option>Car Rental Enquiry</option>
+                  <option>Car Purchase Enquiry</option>
+                  <option>Car Importation</option>
+                  <option>Booking Issue</option>
+                  <option>General Enquiry</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" style="color:var(--gold);font-size:0.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Message *</label>
+                <textarea id="contactMessage" class="form-control form-control-dark" rows="5" placeholder="Tell us how we can help you..." required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold w-100 py-3 mt-4" style="font-size:1rem;">
+              <i class="bi bi-send me-2"></i>Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Map & Social -->
+      <div class="col-lg-6">
+        <div class="reveal delay-2">
+          <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(201,168,76,0.15);margin-bottom:25px;">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.2856082553384!2d-0.1850153!3d5.5634039!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf9084b2d34a4d%3A0xd74b7ed36f254d06!2sOsu%20Oxford%20Street%2C%20Accra%2C%20Ghana!5e0!3m2!1sen!2sgh!4v1700000000000" 
+              width="100%" height="320" style="border:0;display:block;filter:invert(90%) hue-rotate(180deg);" 
+              allowfullscreen="" loading="lazy"></iframe>
+          </div>
+          
+          <div class="form-card">
+            <h4 style="font-family:'Playfair Display',serif;font-weight:700;color:var(--white);margin-bottom:15px;">Follow Us</h4>
+            <div class="social-links mb-4">
+              <a href="#" class="social-link" title="Instagram"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="social-link" title="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-link" title="TikTok"><i class="bi bi-tiktok"></i></a>
+              <a href="#" class="social-link" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+            </div>
+            <a href="https://wa.me/233200000000?text=Hello%20Prestige%20Auto%20Group,%20I%20want%20to%20make%20an%20enquiry" target="_blank" class="btn btn-gold w-100 py-2">
+              <i class="bi bi-whatsapp me-2"></i>Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a href="https://wa.me/233200000000?text=Hello%20Prestige%20Auto%20Group,%20I%20want%20to%20make%20an%20enquiry" target="_blank" class="whatsapp-float">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('contactName').value.trim();
+  const phone = document.getElementById('contactPhone').value.trim();
+  const subject = document.getElementById('contactSubject').value;
+  const message = document.getElementById('contactMessage').value.trim();
+  if (!name || !phone || !subject || !message) return showToast('Please fill all required fields.', 'error');
+  
+  const msgs = JSON.parse(localStorage.getItem('pag_contact_messages') || '[]');
+  msgs.push({ name, phone, email: document.getElementById('contactEmail').value, subject, message, createdAt: new Date().toISOString() });
+  localStorage.setItem('pag_contact_messages', JSON.stringify(msgs));
+  this.reset();
+  showToast('Message sent! We\'ll get back to you within 2 hours. 📩', 'success', 'Message Sent');
+});
+</script>
+</body>
+</html>
